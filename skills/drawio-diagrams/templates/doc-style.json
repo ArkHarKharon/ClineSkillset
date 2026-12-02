@@ -1,0 +1,15 @@
+{
+  "themeVariables": {
+    "primaryColor": "#ffffff",
+    "primaryBorderColor": "#000000",
+    "primaryTextColor": "#000000",
+    "lineColor": "#000000",
+    "edgeLabelBackground": "#ffffff",
+    "fontFamily": "Times New Roman"
+  },
+  "flowchart": {
+    "curve": "step",
+    "htmlLabels": true,
+    "wrappingWidth": 520
+  }
+}
