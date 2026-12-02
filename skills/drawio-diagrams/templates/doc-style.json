@@ -1,15 +1,25 @@
 {
+  "theme": "base",
   "themeVariables": {
     "primaryColor": "#ffffff",
     "primaryBorderColor": "#000000",
     "primaryTextColor": "#000000",
+    "nodeBorder": "#000000",
+    "mainBkg": "#ffffff",
+    "textColor": "#000000",
+    "defaultLinkColor": "#000000",
     "lineColor": "#000000",
     "edgeLabelBackground": "#ffffff",
-    "fontFamily": "Times New Roman"
+    "clusterBkg": "#f7f7f7",
+    "clusterBorder": "#000000",
+    "titleColor": "#000000",
+    "fontFamily": "Times New Roman",
+    "fontSize": "24px"
   },
   "flowchart": {
     "curve": "step",
     "htmlLabels": true,
     "wrappingWidth": 520
-  }
+  },
+  "themeCSS": ".node rect, .node circle, .node polygon, .node path, .cluster rect { filter: none !important; } .node rect { rx: 0 !important; ry: 0 !important; }"
 }

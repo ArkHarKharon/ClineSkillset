@@ -383,8 +383,37 @@ python "$S\render_mermaid_png.py" schema.mmd --scale 3 --theme dark -o fig_4_1.p
 
 Для документов с ГОСТ-оформлением: `--scale 3` (≈300 dpi) экономит только
 разрешение; читаемость задаёт `--font-size` вместе с шириной рисунка —
-см. формулу кегля выше. Готовый пресет «белые блоки, чёрные линии» —
-`templates/doc-style.json`.
+см. формулу кегля выше.
+
+### Пресеты оформления (`templates/*.json`)
+
+Одна и та же схема в пяти видах — выбирается одним флагом `--mermaid-config`:
+
+| Пресет | Когда брать | Что задаёт |
+|---|---|---|
+| `doc-style.json` | строгая официальная схема: записка, отчёт, приложение к ТЗ | Times New Roman, белые блоки, чёрные линии, **острые углы**, `step`, без теней, серая заливка подграфа |
+| `mono-print.json` | ч/б печать, но «официальный» шрифт не нужен | Segoe UI, серые линии `#555`, белый фон, `step`, без теней |
+| `soft-slate.json` | презентация, README, внутренняя документация | приглушённый сине-серый (`#eef1f6` / `#93a3bb` / текст `#2f3b4c`), скругления, `basis`, мягкие тени |
+| `soft-sage.json` | то же, зелёный акцент | шалфей: `#eef2ea` / `#a3b596` / текст `#3a4436` |
+| `soft-sand.json` | то же, тёплый акцент | песочный: `#f8f2e7` / `#d3bd9c` / текст `#4a3f31` |
+
+```powershell
+$S = "$env:USERPROFILE\.cline\skills\drawio-diagrams\scripts"
+$T = "$env:USERPROFILE\.cline\skills\drawio-diagrams\templates"
+
+python "$S\render_mermaid_png.py" схема.mmd -o fig_strict.png --mermaid-config "$T\doc-style.json"
+python "$S\render_mermaid_png.py" схема.mmd -o fig_soft.png   --mermaid-config "$T\soft-slate.json"
+```
+
+Пресет — обычный mermaid-конфиг, его можно копировать и править под свою
+палитру. Три правила, без которых он «не сработает» (проверено):
+
+1. `"theme": "base"` обязателен: в теме по умолчанию Mermaid игнорирует
+   `clusterBkg` / `clusterBorder`, и подграф остаётся сиреневым с малиновой рамкой.
+2. Острый угол и отсутствие тени делаются только через `themeCSS`
+   (`.node rect { rx: 0 }`, `filter: none`) — в `themeVariables` таких ключей нет.
+3. `fontSize` в пресете перебивается директивой `%%{init}%%` из самого `.mmd`
+   и флагом `--font-size`; старшинство (сильное → слабое): `.mmd` → флаг → пресет.
 
 
 ## Чек-лист перед сдачей диаграммы
@@ -449,7 +478,7 @@ python "$S\drawio_mcp.py" open-xml "$E\architecture.xml" --routing
 | `scripts/drawio_xml.py` | `check` (валидатор), `pack` (XML → .drawio), `unpack` (.drawio → XML) |
 | `scripts/drawio_mcp.py` | stdio-клиент MCP: `tools`, `open-xml/mermaid/csv`, `reference`, `search`, `pages`, `get-page`, `set-page`, `call` |
 | `scripts/render_mermaid_png.py` | Mermaid → PNG/SVG/PDF через `@mermaid-js/mermaid-cli` и установленный Chrome/Edge; флаги кегля, переносов, кривых и проверки кегля на странице |
-| `templates/doc-style.json` | Mermaid-пресет для документов: белые блоки, чёрные линии, `step`-связи, Times New Roman, `wrappingWidth` 520 |
+| `templates/*.json` | Пресеты оформления Mermaid: строгий `doc-style`, ч/б печать `mono-print`, приглушённые `soft-slate` / `soft-sage` / `soft-sand` |
 | `examples/flowchart.xml` | Шаблон процесса с решениями и обратной связью |
 | `examples/architecture.xml` | Шаблон архитектуры с контейнерами и легендой |
 
