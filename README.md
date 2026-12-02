@@ -1,4 +1,4 @@
-# cline-kit — правила и навыки Cline в одном репозитории
+# ClineSkillset — правила и навыки Cline в одном репозитории
 
 Переносимый комплект настроек Cline: **глобальные правила** и **навыки (skills)**.
 Один `git pull` — и любое устройство получает те же правила и навыки, без ручного
@@ -26,7 +26,7 @@
 ## Структура репозитория
 
 ```text
-cline-kit/
+ClineSkillset/
 ├── README.md
 ├── .gitattributes
 ├── .gitignore
@@ -77,9 +77,9 @@ Junction в Windows не требует прав администратора и
 Итог: на каждом устройстве одна и та же схема:
 
 ```text
-<Documents>\Cline\Rules  ──►  cline-kit\rules
-~/.cline/skills/md-to-docx  ──►  cline-kit\skills\md-to-docx
-~/.cline/skills/drawio-diagrams ──► cline-kit\skills\drawio-diagrams
+<Documents>\Cline\Rules  ──►  ClineSkillset\rules
+~/.cline/skills/md-to-docx  ──►  ClineSkillset\skills\md-to-docx
+~/.cline/skills/drawio-diagrams ──► ClineSkillset\skills\drawio-diagrams
 ```
 
 Изменения идут в обе стороны: `git pull` обновляет правила на устройстве, а новая
@@ -94,21 +94,21 @@ Junction в Windows не требует прав администратора и
 
 ```powershell
 cd "$env:USERPROFILE\Desktop\Code"      # или любой другой каталог
-git clone git@github.com:ArkHarKharon/cline-kit.git
-# без SSH-ключа: git clone https://github.com/ArkHarKharon/cline-kit.git
+git clone git@github.com:ArkHarKharon/ClineSkillset.git
+# без SSH-ключа: git clone https://github.com/ArkHarKharon/ClineSkillset.git
 ```
 
 ### 2. Прогнать установщик (Windows)
 
 ```powershell
 # 1) Сначала посмотреть, что будет сделано, ничего не меняя:
-powershell -ExecutionPolicy Bypass -File .\cline-kit\scripts\install.ps1 -Check
+powershell -ExecutionPolicy Bypass -File .\ClineSkillset\scripts\install.ps1 -Check
 
 # 2) Установить (существующие папки Cline уходят в бэкап <имя>.bak-<дата>):
-powershell -ExecutionPolicy Bypass -File .\cline-kit\scripts\install.ps1
+powershell -ExecutionPolicy Bypass -File .\ClineSkillset\scripts\install.ps1
 
 # Вариант с копированием вместо ссылок:
-powershell -ExecutionPolicy Bypass -File .\cline-kit\scripts\install.ps1 -Mode Copy
+powershell -ExecutionPolicy Bypass -File .\ClineSkillset\scripts\install.ps1 -Mode Copy
 ```
 
 Скрипт делает ровно три вещи:
@@ -127,8 +127,8 @@ powershell -ExecutionPolicy Bypass -File .\cline-kit\scripts\install.ps1 -Mode C
 macOS / Linux:
 
 ```bash
-git clone git@github.com:ArkHarKharon/cline-kit.git
-cd cline-kit
+git clone git@github.com:ArkHarKharon/ClineSkillset.git
+cd ClineSkillset
 ./scripts/install.sh --check     # предпросмотр
 ./scripts/install.sh             # симлинки
 ./scripts/install.sh --copy      # или копирование
@@ -146,7 +146,7 @@ cd cline-kit
 | Задача | Что делать |
 |---|---|
 | Новая правка правила/навыка | Править файл как обычно (через Cline или в репозитории) → `git add -A; git commit -m "..."; git push` |
-| Обновить на другом устройстве | `cd cline-kit; git pull` — ссылки уже ведут в рабочий каталог; для навыков лучше перезапустить окно Cline |
+| Обновить на другом устройстве | `cd ClineSkillset; git pull` — ссылки уже ведут в рабочий каталог; для навыков лучше перезапустить окно Cline |
 | Проверить, что ссылки живы | `install.ps1 -Check` — покажет `OK` / `не ссылка` / `битая ссылка` / `расхождение файлов` |
 | Откатиться на прежние файлы | `install.ps1 -Uninstall` — убирает ссылки и возвращает последний бэкап |
 | Добавить новое правило | Положить файл в `rules\` с числовым префиксом (`04-...md`); при режиме `Copy` — ещё раз прогнать `install.ps1 -Mode Copy` |

@@ -295,7 +295,7 @@ elseif ($Uninstall) { $modeLabel = 'UNINSTALL' }
 else { $modeLabel = "MODE=$Mode" }
 
 Write-Host ''
-Write-Host "cline-kit / $modeLabel" -ForegroundColor Cyan
+Write-Host "ClineSkillset / $modeLabel" -ForegroundColor Cyan
 Write-Host "  repository : $RepoPath"
 Write-Host "  rules      : $rulesTarget"
 Write-Host "  skills     : $skillsRoot  ($($skillNames.Count) skill(s))"

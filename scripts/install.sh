@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# cline-kit installer for macOS / Linux.
+# ClineSkillset installer for macOS / Linux.
 #
 # Links (default) or copies the repository rules and skills into the places
 # Cline reads them from:
@@ -11,7 +11,7 @@
 #   ./scripts/install.sh --check      # dry run, exit code 1 if action is needed
 #   ./scripts/install.sh --copy       # copy files instead of linking
 #   ./scripts/install.sh --uninstall  # remove links, restore latest backups
-#   ./scripts/install.sh --repo /path/to/cline-kit
+#   ./scripts/install.sh --repo /path/to/ClineSkillset
 set -u
 
 MODE="link"
@@ -174,7 +174,7 @@ case "$ACTION" in
 esac
 
 echo
-echo "cline-kit / $LABEL"
+echo "ClineSkillset / $LABEL"
 echo "  repository : $REPO"
 echo "  rules      : $RULES_DST"
 echo "  skills     : $SKILLS_DST"
