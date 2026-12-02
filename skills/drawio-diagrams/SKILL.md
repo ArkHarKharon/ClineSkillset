@@ -129,7 +129,7 @@ python "$S\render_mermaid_png.py" schema.mmd --scale 3
 | Кегль на странице мельче 8 pt | рисунок слишком широкий для полосы набора | поднять `--font-size`, сократить подписи, разбить схему (формула ниже) |
 | В PNG вместо ✓/✗ — пустые квадраты | глифа нет в Times New Roman / DejaVu Serif | писать словами («да» / «нет») или `--font-family "Segoe UI Symbol"` и проверять глазами |
 | `--font-size` не действует | в `.mmd` есть `%%{init: …}%%` — директива приоритетнее конфига, который mmdc получает через `-c` | убрать `fontSize` из директивы; скрипт печатает `NOTE`, если директива и флаг встретились вместе |
-| `--mermaid-config '{…}'` падает с ошибкой JSON | Windows PowerShell срезает кавычки у аргумента | передать файл: `--mermaid-config templates\doc-style.json` (понимает и `@путь`) |
+| `--mermaid-config '{…}'` падает с ошибкой JSON | Windows PowerShell срезает кавычки у аргумента | передать файл: `--mermaid-config templates\official.json` (понимает и `@путь`) |
 | PNG не влезает в страницу по высоте | `высота_мм = ширина_полосы · h_px / w_px`, предел ≈ 190 мм | ≤ 8 уровней вниз; иначе альбомная вставка или другой тип схемы |
 | У class-диаграммы члены рвутся («+float» / «cost_byn»), схема 285 мм по высоте | нет `direction`, кегль 24 px, формат `+тип имя` | `direction LR` в `.mmd`, `--font-size 18`, писать `+имя: тип` (проверено: 1568×842 px = 165×89 мм) |
 
@@ -145,7 +145,7 @@ python "$S\render_mermaid_png.py" schema.mmd --scale 3
 
 ```powershell
 $S = "$env:USERPROFILE\.cline\skills\drawio-diagrams\scripts"
-$T = "$env:USERPROFILE\.cline\skills\drawio-diagrams\templates\doc-style.json"
+$T = "$env:USERPROFILE\.cline\skills\drawio-diagrams\templates\official.json"
 
 python "$S\render_mermaid_png.py" схема.mmd --font-size 24 --wrapping-width 520 `
     --curve step --page-width 165 --min-pt 8 -o fig.png --mermaid-config "$T"
@@ -154,7 +154,7 @@ python "$S\render_mermaid_png.py" схема.mmd --font-size 24 --wrapping-width
 ```
 
 **Шаблон слоистой схемы для документа** (белые блоки, чёрные линии, `step`-связи,
-Times New Roman — см. `templates/doc-style.json`):
+Times New Roman — см. `templates/official.json`):
 
 ```text
 flowchart TB
@@ -388,33 +388,51 @@ python "$S\render_mermaid_png.py" schema.mmd --scale 3 --theme dark -o fig_4_1.p
 
 ### Пресеты оформления (`templates/*.json`)
 
-Одна и та же схема в пяти видах — выбирается одним флагом `--mermaid-config`:
+Два пресета: строгий и мягкий. Выбираются флагом `--mermaid-config`.
 
 | Пресет | Когда брать | Что задаёт |
 |---|---|---|
-| `doc-style.json` | строгая официальная схема: записка, отчёт, приложение к ТЗ | Times New Roman, белые блоки, чёрные линии, **острые углы**, `step`, без теней, серая заливка подграфа |
-| `mono-print.json` | ч/б печать, но «официальный» шрифт не нужен | Segoe UI, серые линии `#555`, белый фон, `step`, без теней |
-| `soft-slate.json` | презентация, README, внутренняя документация | приглушённый сине-серый (`#eef1f6` / `#93a3bb` / текст `#2f3b4c`), скругления, `basis`, мягкие тени |
-| `soft-sage.json` | то же, зелёный акцент | шалфей: `#eef2ea` / `#a3b596` / текст `#3a4436` |
-| `soft-sand.json` | то же, тёплый акцент | песочный: `#f8f2e7` / `#d3bd9c` / текст `#4a3f31` |
+| `official.json` | строгая официальная схема: записка, отчёт, приложение к ТЗ | Times New Roman, белые блоки, чёрные линии, **острые углы**, `step`-связи, без теней, серая заливка подграфа |
+| `soft-palette.json` | презентация, README, внутренняя документация; несколько смысловых групп сущностей | нейтральная светлая база (`#f7f8fa` / рамка `#b9c2ce`), Segoe UI, скругления, мягкие тени, `basis`; цвета групп задаются **палитрой** (ниже) |
 
 ```powershell
 $S = "$env:USERPROFILE\.cline\skills\drawio-diagrams\scripts"
 $T = "$env:USERPROFILE\.cline\skills\drawio-diagrams\templates"
 
-python "$S\render_mermaid_png.py" схема.mmd -o fig_strict.png --mermaid-config "$T\doc-style.json"
-python "$S\render_mermaid_png.py" схема.mmd -o fig_soft.png   --mermaid-config "$T\soft-slate.json"
+python "$S\render_mermaid_png.py" схема.mmd -o fig_strict.png --mermaid-config "$T\official.json"
+python "$S\render_mermaid_png.py" схема.mmd -o fig_soft.png   --mermaid-config "$T\soft-palette.json"
 ```
 
-Пресет — обычный mermaid-конфиг, его можно копировать и править под свою
-палитру. Три правила, без которых он «не сработает» (проверено):
+**Палитра мягкого пресета** — «одинаковый цвет = общая природа сущности».
+Готовые строки лежат в `templates/soft-palette.mmd`, их копируют в свою диаграмму
+и заменяют имена классов:
+
+| Смысловая группа | Заливка | Рамка | Текст |
+|---|---|---|---|
+| измерение / датчики | `#e7f1e9` | `#8fb095` | `#223626` |
+| питание / аккумуляторы | `#f6eede` | `#c9ab7f` | `#4a3922` |
+| ограничения / входные данные | `#f0e9f2` | `#ac8fb7` | `#382a40` |
+| результат расчёта | `#e6eef7` | `#8fa9c4` | `#1f3348` |
+
+```text
+style Sensor          fill:#e7f1e9,stroke:#8fb095,color:#223626,stroke-width:1.2px
+style Battery         fill:#f6eede,stroke:#c9ab7f,color:#4a3922,stroke-width:1.2px
+style UserConstraints fill:#f0e9f2,stroke:#ac8fb7,color:#382a40,stroke-width:1.2px
+style ParetoSolution  fill:#e6eef7,stroke:#8fa9c4,color:#1f3348,stroke-width:1.2px
+```
+
+Три правила, без которых пресеты «не сработают» (проверено):
 
 1. `"theme": "base"` обязателен: в теме по умолчанию Mermaid игнорирует
-   `clusterBkg` / `clusterBorder`, и подграф остаётся сиреневым с малиновой рамкой.
-2. Острый угол и отсутствие тени делаются только через `themeCSS`
+   `clusterBkg` / `clusterBorder` (подграф остаётся сиреневым с малиновой рамкой),
+   а class-диаграммы красит пастелью **по индексу класса** — цвета получаются
+   случайные и ничего не значат.
+2. Острый угол и отсутствие тени в `official` делаются только через `themeCSS`
    (`.node rect { rx: 0 }`, `filter: none`) — в `themeVariables` таких ключей нет.
-3. `fontSize` в пресете перебивается директивой `%%{init}%%` из самого `.mmd`
-   и флагом `--font-size`; старшинство (сильное → слабое): `.mmd` → флаг → пресет.
+3. Цвета групп в class-диаграмме — **только `style`**. `classDef`,
+   `cssClass "X" стиль` и `class X:::стиль` там молча игнорируются (проверено
+   на 4 классах: цвет получил лишь тот, у которого был `style`). В flowchart
+   работают оба способа, поэтому в шаблоне используется `style` — он общий.
 
 
 ## Чек-лист перед сдачей диаграммы
@@ -479,7 +497,9 @@ python "$S\drawio_mcp.py" open-xml "$E\architecture.xml" --routing
 | `scripts/drawio_xml.py` | `check` (валидатор), `pack` (XML → .drawio), `unpack` (.drawio → XML) |
 | `scripts/drawio_mcp.py` | stdio-клиент MCP: `tools`, `open-xml/mermaid/csv`, `reference`, `search`, `pages`, `get-page`, `set-page`, `call` |
 | `scripts/render_mermaid_png.py` | Mermaid → PNG/SVG/PDF через `@mermaid-js/mermaid-cli` и установленный Chrome/Edge; флаги кегля, переносов, кривых и проверки кегля на странице |
-| `templates/*.json` | Пресеты оформления Mermaid: строгий `doc-style`, ч/б печать `mono-print`, приглушённые `soft-slate` / `soft-sage` / `soft-sand` |
+| `templates/official.json` | Строгий пресет Mermaid: Times New Roman, чёрные линии, острые углы, `step`, без теней |
+| `templates/soft-palette.json` | Мягкий пресет: нейтральная база, Segoe UI, скругления, мягкие тени |
+| `templates/soft-palette.mmd` | Палитра мягкого пресета: четыре смысловые группы (`style`-строки, цвета «одинаковый = общая природа») |
 | `examples/flowchart.xml` | Шаблон процесса с решениями и обратной связью |
 | `examples/architecture.xml` | Шаблон архитектуры с контейнерами и легендой |
 
@@ -503,7 +523,7 @@ Node.js >= 18 для самого MCP-сервера.
 7. Если PNG идёт в документ: передай `--page-width` и `--font-size`, прочитай
    строку `на странице …` и все `WARNING`. При WARNING меняй структуру схемы
    или кегль, а не `--scale` (он влияет только на разрешение). Для «как в
-   ГОСТ» добавь `--curve step` и `--mermaid-config templates/doc-style.json`.
+   ГОСТ» добавь `--curve step` и `--mermaid-config templates/official.json`.
    Для слоистой архитектуры Mermaid не мучить — рисовать XML или Matplotlib.
 8. Правки вноси в исходный XML и повторяй `check` → `open`/`set-page`;
    не редактируй `.drawio` «на ощупь».

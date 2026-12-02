@@ -1,0 +1,17 @@
+%% Палитра мягкого пресета (soft-palette.json): одинаковый цвет = общая природа сущности.
+%%
+%% Как применять: скопируйте нужные строки `style` в свою диаграмму (classDiagram
+%% или flowchart) и замените имена классов. В classDiagram работает ТОЛЬКО `style` —
+%% `classDef`, `cssClass "X" стиль` и `class X:::стиль` там игнорируются (проверено).
+%%
+%% Смысловые группы (цвета приглушённые, контраст текста ≥ 7:1):
+%%   измерение / датчики      #e7f1e9 / #8fb095 / текст #223626
+%%   питание / аккумуляторы   #f6eede / #c9ab7f / текст #4a3922
+%%   ограничения / входные    #f0e9f2 / #ac8fb7 / текст #382a40
+%%   результат расчёта        #e6eef7 / #8fa9c4 / текст #1f3348
+
+style Sensor          fill:#e7f1e9,stroke:#8fb095,color:#223626,stroke-width:1.2px
+style SensorParameter fill:#e7f1e9,stroke:#8fb095,color:#223626,stroke-width:1.2px
+style Battery         fill:#f6eede,stroke:#c9ab7f,color:#4a3922,stroke-width:1.2px
+style UserConstraints fill:#f0e9f2,stroke:#ac8fb7,color:#382a40,stroke-width:1.2px
+style ParetoSolution  fill:#e6eef7,stroke:#8fa9c4,color:#1f3348,stroke-width:1.2px
