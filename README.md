@@ -12,6 +12,7 @@
 | `rules/01-memory-bank.md` | Правила ведения Memory Bank: поэтапное чтение, структура `index.md`, обновление | `<Documents>\Cline\Rules\` |
 | `rules/02-modes-and-reports.md` | Режимы Plan / Act / Debug / Report, шаблон финального отчёта | `<Documents>\Cline\Rules\` |
 | `rules/03-file-operations.md` | Запрет записи файлов через PowerShell, работа с `editor`, анти-фрагментация больших файлов | `<Documents>\Cline\Rules\` |
+| `rules/04-skills-repo.md` | Комплект живёт в GitHub-репозитории ClineSkillset: где источник истины, порядок правки правила, добавление навыка, синхронизация и откат | `<Documents>\Cline\Rules\` |
 | `skills/md-to-docx/` | Навык «Markdown → DOCX по методичке БНТУ»: конвертер, финализация, проверка | `~/.cline/skills/md-to-docx` |
 | `skills/drawio-diagrams/` | Навык «диаграммы draw.io через MCP»: генератор XML, валидатор, MCP-клиент, рендер PNG | `~/.cline/skills/drawio-diagrams` |
 | `templates/memory-bank/` | Стартовые `index.md`, `activeContext.md`, `plan.md` для нового проекта | копируются в проект вручную |
@@ -33,7 +34,8 @@ ClineSkillset/
 ├── rules/
 │   ├── 01-memory-bank.md
 │   ├── 02-modes-and-reports.md
-│   └── 03-file-operations.md
+│   ├── 03-file-operations.md
+│   └── 04-skills-repo.md
 ├── skills/
 │   ├── md-to-docx/
 │   │   ├── SKILL.md
