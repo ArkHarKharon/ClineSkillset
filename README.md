@@ -94,7 +94,8 @@ Junction в Windows не требует прав администратора и
 
 ```powershell
 cd "$env:USERPROFILE\Desktop\Code"      # или любой другой каталог
-git clone https://github.com/<ваш-аккаунт>/cline-kit.git
+git clone git@github.com:ArkHarKharon/cline-kit.git
+# без SSH-ключа: git clone https://github.com/ArkHarKharon/cline-kit.git
 ```
 
 ### 2. Прогнать установщик (Windows)
@@ -126,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File .\cline-kit\scripts\install.ps1 -Mode C
 macOS / Linux:
 
 ```bash
-git clone https://github.com/<ваш-аккаунт>/cline-kit.git
+git clone git@github.com:ArkHarKharon/cline-kit.git
 cd cline-kit
 ./scripts/install.sh --check     # предпросмотр
 ./scripts/install.sh             # симлинки
