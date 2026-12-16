@@ -15,6 +15,7 @@
 | `rules/04-skills-repo.md` | Комплект живёт в GitHub-репозитории ClineSkillset: где источник истины, порядок правки правила, добавление навыка, синхронизация и откат | `<Documents>\Cline\Rules\` |
 | `skills/md-to-docx/` | Навык «Markdown → DOCX по методичке БНТУ»: конвертер, финализация, проверка | `~/.cline/skills/md-to-docx` |
 | `skills/drawio-diagrams/` | Навык «диаграммы draw.io через MCP»: генератор XML, валидатор, MCP-клиент, рендер PNG | `~/.cline/skills/drawio-diagrams` |
+| `skills/windows-mcp/` | Навык «GUI-управление Windows через Windows-MCP»: скриншоты, клики, ввод, окна, контекстные меню, безопасность и диагностика | `~/.cline/skills/windows-mcp` |
 | `templates/memory-bank/` | Стартовые `index.md`, `activeContext.md`, `plan.md` для нового проекта | копируются в проект вручную |
 | `scripts/install.ps1` | Установка на Windows: связывает папки (junction) или копирует файлы | — |
 | `scripts/install.sh` | То же для macOS / Linux (symlink или копирование) | — |
@@ -45,15 +46,17 @@ ClineSkillset/
 │   │       ├── docx_finalize.py
 │   │       ├── verify_docx.py
 │   │       └── requirements.txt
-│   └── drawio-diagrams/
-│       ├── SKILL.md
-│       ├── examples/
-│       │   ├── flowchart.xml
-│       │   └── architecture.xml
-│       └── scripts/
-│           ├── drawio_xml.py
-│           ├── drawio_mcp.py
-│           └── render_mermaid_png.py
+│   ├── drawio-diagrams/
+│   │   ├── SKILL.md
+│   │   ├── examples/
+│   │   │   ├── flowchart.xml
+│   │   │   └── architecture.xml
+│   │   └── scripts/
+│   │       ├── drawio_xml.py
+│   │       ├── drawio_mcp.py
+│   │       └── render_mermaid_png.py
+│   └── windows-mcp/
+│       └── SKILL.md
 ├── templates/
 │   └── memory-bank/
 │       ├── index.md
@@ -142,6 +145,7 @@ cd ClineSkillset
 |---|---|---|
 | `md-to-docx` | Python 3.10+, `python-docx` | `python -m pip install -r "%USERPROFILE%\.cline\skills\md-to-docx\scripts\requirements.txt"` |
 | `drawio-diagrams` | Node.js ≥ 18 (`npx`); для PNG — Chrome/Edge | `python "%USERPROFILE%\.cline\skills\drawio-diagrams\scripts\drawio_mcp.py" tools` (должно быть 8 инструментов) |
+| `windows-mcp` | Python 3.14+, пакет `windows-mcp`; MCP-сервер в `cline_mcp_settings.json` | `python -m pip install windows-mcp`; `"%APPDATA%\Python\Python314\Scripts\windows-mcp.exe" serve --help` |
 
 ## Ежедневная работа
 
