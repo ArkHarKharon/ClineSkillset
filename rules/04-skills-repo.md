@@ -48,7 +48,7 @@
 3. `install.ps1` — создаёт ссылку для нового каталога; проверить `install.ps1 -Check` (все `OK`).
 4. Коммит и push; перезапустить окно Cline, чтобы навык появился в списке.
 
-Навыки, использующие внешние инструменты, документируют их в `SKILL.md`: `md-to-docx` — `python-docx`, `drawio-diagrams` — Node.js ≥ 18 (`npx`) и Chrome/Edge для PNG.
+Навыки, использующие внешние инструменты, документируют их в `SKILL.md`: `md-to-docx` — `python-docx`, `drawio-diagrams` — Node.js ≥ 18 (`npx`) и Chrome/Edge для PNG, `cline-session-titles` — `cline-cli.exe` из Cline Desktop.
 
 ## 5. Другое устройство
 

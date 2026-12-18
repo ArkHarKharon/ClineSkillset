@@ -16,6 +16,7 @@
 | `skills/md-to-docx/` | Навык «Markdown → DOCX по методичке БНТУ»: конвертер, финализация, проверка | `~/.cline/skills/md-to-docx` |
 | `skills/drawio-diagrams/` | Навык «диаграммы draw.io через MCP»: генератор XML, валидатор, MCP-клиент, рендер PNG | `~/.cline/skills/drawio-diagrams` |
 | `skills/windows-mcp/` | Навык «GUI-управление Windows через Windows-MCP»: скриншоты, клики, ввод, окна, контекстные меню, безопасность и диагностика | `~/.cline/skills/windows-mcp` |
+| `skills/cline-session-titles/` | Навык «имена сессий Cline Desktop»: аудит истории, схема `Проект · Тема`, массовое переименование штатной командой `cline history update`, бэкап и откат | `~/.cline/skills/cline-session-titles` |
 | `templates/memory-bank/` | Стартовые `index.md`, `activeContext.md`, `plan.md` для нового проекта | копируются в проект вручную |
 | `scripts/install.ps1` | Установка на Windows: связывает папки (junction) или копирует файлы | — |
 | `scripts/install.sh` | То же для macOS / Linux (symlink или копирование) | — |
@@ -55,8 +56,13 @@ ClineSkillset/
 │   │       ├── drawio_xml.py
 │   │       ├── drawio_mcp.py
 │   │       └── render_mermaid_png.py
-│   └── windows-mcp/
-│       └── SKILL.md
+│   ├── windows-mcp/
+│   │   └── SKILL.md
+│   └── cline-session-titles/
+│       ├── SKILL.md
+│       └── scripts/
+│           ├── session_audit.py
+│           └── apply_titles.py
 ├── templates/
 │   └── memory-bank/
 │       ├── index.md
@@ -146,6 +152,7 @@ cd ClineSkillset
 | `md-to-docx` | Python 3.10+, `python-docx` | `python -m pip install -r "%USERPROFILE%\.cline\skills\md-to-docx\scripts\requirements.txt"` |
 | `drawio-diagrams` | Node.js ≥ 18 (`npx`); для PNG — Chrome/Edge | `python "%USERPROFILE%\.cline\skills\drawio-diagrams\scripts\drawio_mcp.py" tools` (должно быть 8 инструментов) |
 | `windows-mcp` | Python 3.14+, пакет `windows-mcp`; MCP-сервер в `cline_mcp_settings.json` | `python -m pip install windows-mcp`; `"%APPDATA%\Python\Python314\Scripts\windows-mcp.exe" serve --help` |
+| `cline-session-titles` | Python 3.10+ (только stdlib); `cline-cli.exe` из Cline Desktop | `& "$env:LOCALAPPDATA\Cline\cline-cli.exe" history --help` (должны быть `update`, `export`, `delete`) |
 
 ## Ежедневная работа
 
